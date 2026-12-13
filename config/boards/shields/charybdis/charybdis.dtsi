@@ -7,7 +7,7 @@
         display-name = "charybdis";
 
         kscan = <&kscan0>;
-        transform = <&matrix_transform0>;
+        transform = <&default_transform>;
 
 		  keys  //                  w   h    x    y     rot    rx    ry
             = <&key_physical_attrs 100 100    0    0       0     0     0>
@@ -90,30 +90,46 @@
 			RC(1,0) RC(1,1) RC(1,2) RC(1,3) RC(1,4) RC(1,5)                   RC(1,11) RC(1,10) RC(1,9) RC(1,8) RC(1,7) RC(1,6)
 			RC(2,0) RC(2,1) RC(2,2) RC(2,3) RC(2,4) RC(2,5)                   RC(2,11) RC(2,10) RC(2,9) RC(2,8) RC(2,7) RC(2,6)
 			RC(3,0) RC(3,1) RC(3,2) RC(3,3) RC(3,4) RC(3,5)                   RC(3,11) RC(3,10) RC(3,9) RC(3,8) RC(3,7) RC(3,6)
-									RC(4,3) RC(4,4) RC(4,1)                   RC(4,7) RC(4,9) 
-											RC(4,5) RC(4,2)                   RC(4,11)  
+									RC(4,1) RC(4,2) RC(4,3)                   RC(4,10) RC(4,9) 
+											RC(4,4) RC(4,5)                   RC(4,11)  
         >;
     };
 	
     kscan0: kscan {
-        compatible = "zmk,kscan-gpio-matrix";
-        label = "KSCAN";
+    	compatible = "zmk,kscan-gpio-matrix";
+    	label = "KSCAN";
 
-        diode-direction = "row2col";
-		row-gpios
-            = <&pro_micro 21 (GPIO_ACTIVE_HIGH)>
-	  		, <&pro_micro 18 (GPIO_ACTIVE_HIGH)>
-            , <&pro_micro 5 (GPIO_ACTIVE_HIGH)>
-            , <&pro_micro 4 (GPIO_ACTIVE_HIGH)>
-	  		, <&pro_micro 9 (GPIO_ACTIVE_HIGH)>
-            ;
+    	diode-direction = "row2col";
+
+    	row-gpios
+        	= <&gpio0 31 GPIO_ACTIVE_HIGH>  // R1
+        	, <&gpio1 15 GPIO_ACTIVE_HIGH>  // R2
+       		, <&gpio0 24 GPIO_ACTIVE_HIGH>  // R3
+	        , <&gpio0 22 GPIO_ACTIVE_HIGH>  // R4
+        	, <&gpio1 6  GPIO_ACTIVE_HIGH>  // R5
+        	;
+
+	    col-gpios
+        	= <&gpio0 2  (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  // C1 (outermost)
+	        , <&gpio0 29 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  // C2
+        	, <&gpio0 9  (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  // C3
+	        , <&gpio1 0  (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  // C4
+        	, <&gpio0 11 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  // C5
+	        , <&gpio1 4  (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  // C6 (innermost)
+        	;
     };
-};
 
-&charybdis_layout{
+    left_encoder: encoder_left {
+		compatible = "alps,ec11";
+        a-gpios = <&gpio1 13 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
+        b-gpios = <&gpio1 11 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
+        steps = <24>;
+		status = "disabled";
+    };
 
-	transform = <&default_transform>;
-
-	kscan = <&kscan0>;
-
+    sensors: sensors {
+        compatible = "zmk,keymap-sensors";
+        sensors = <&left_encoder>;
+        triggers-per-rotation = <12>;
+    };
 };
