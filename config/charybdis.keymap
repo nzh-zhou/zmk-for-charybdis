@@ -4,18 +4,6 @@
 #include <dt-bindings/zmk/pointing.h>
 
 
-/ {
-    behaviors {
-        inc_dec_msc: inc_dec_msc {
-            compatible = "zmk,behavior-sensor-rotate-var";
-            #sensor-binding-cells = <2>;
-            bindings = <&msc>, <&msc>;
-            tap-ms = <20>;
-        };
-    };
-};
-
-
 &lt {
     tapping-term-ms = <200>;
     flavor = "balanced";
@@ -24,6 +12,15 @@
 
 
 / {
+    behaviors {
+        scroll_encoder: scroll_encoder {
+            compatible = "zmk,behavior-sensor-rotate";
+            #sensor-binding-cells = <0>;
+            bindings = <&msc SCRL_UP>, <&msc SCRL_DOWN>;
+            tap-ms = <20>;
+        };
+    };
+
     combos { compatible = "zmk,combos"; };
 
     keymap {
@@ -38,7 +35,7 @@
                                                 &kp LEFT_ALT    &mkp LCLK       &mkp RCLK               &kp SPACE       &kp ENTER
                                                                 &kp LEFT_WIN    &kp CAPSLOCK            &kp BACKSPACE
             >;
-            sensor-bindings = <&inc_dec_msc SCRL_UP SCRL_DOWN>;
+            sensor-bindings = <&scroll_encoder>;
         };
 
         Function {
