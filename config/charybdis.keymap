@@ -4,6 +4,18 @@
 #include <dt-bindings/zmk/pointing.h>
 
 
+/ {
+    behaviors {
+        inc_dec_msc: inc_dec_msc {
+            compatible = "zmk,behavior-sensor-rotate-var";
+            #sensor-binding-cells = <2>;
+            bindings = <&msc>, <&msc>;
+            tap-ms = <20>;
+        };
+    };
+};
+
+
 &lt {
     tapping-term-ms = <200>;
     flavor = "balanced";
