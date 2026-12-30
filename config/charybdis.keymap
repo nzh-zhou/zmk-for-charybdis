@@ -9,7 +9,7 @@
         scroll_encoder: scroll_encoder {
             compatible = "zmk,behavior-sensor-rotate";
             #sensor-binding-cells = <0>;
-            bindings = <&msc MOVE_Y(120)>, <&msc MOVE_Y(-120)>;
+            bindings = <&msc MOVE_Y(-120)>, <&msc MOVE_Y(120)>;
             tap-ms = <20>;
         };
     };
