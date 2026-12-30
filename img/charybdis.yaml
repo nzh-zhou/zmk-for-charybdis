@@ -1,7 +1,6 @@
 layout: {zmk_keyboard: charybdis}
 layers:
-  Base:
-  - ESC
+  BaseMac:
   - '1'
   - '2'
   - '3'
@@ -12,6 +11,7 @@ layers:
   - '8'
   - '9'
   - '0'
+  - '-'
   - '='
   - Tab
   - Q
@@ -24,8 +24,8 @@ layers:
   - I
   - O
   - P
-  - '-'
-  - Shift
+  - Enter
+  - {t: ESC, h: Function}
   - A
   - S
   - D
@@ -36,9 +36,9 @@ layers:
   - K
   - L
   - ;
-  - ''''
-  - Ctrl
-  - {t: Z, h: Function}
+  - {t: '''', h: Function}
+  - Alt
+  - Z
   - X
   - C
   - V
@@ -49,70 +49,127 @@ layers:
   - .
   - /
   - \
-  - Alt
+  - Shift
   - '&mkp LCLK'
   - '&mkp RCLK'
-  - Space
-  - Enter
   - LEFT WIN
-  - CAPSLOCK
+  - Space
+  - Ctrl
+  - {t: BaseWin, h: toggle}
+  - BSPC
+  BaseWin:
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - '7'
+  - '8'
+  - '9'
+  - '0'
+  - '-'
+  - '='
+  - Tab
+  - Q
+  - W
+  - E
+  - R
+  - T
+  - Y
+  - U
+  - I
+  - O
+  - P
+  - Enter
+  - {t: ESC, h: Function}
+  - A
+  - S
+  - D
+  - F
+  - G
+  - H
+  - J
+  - K
+  - L
+  - ;
+  - {t: '''', h: Function}
+  - Alt
+  - Z
+  - X
+  - C
+  - V
+  - B
+  - N
+  - M
+  - ','
+  - .
+  - /
+  - \
+  - Shift
+  - '&mkp LCLK'
+  - '&mkp RCLK'
+  - Ctrl
+  - Space
+  - LEFT WIN
+  - {t: BaseMac, h: toggle}
   - BSPC
   Function:
-  - ''
-  - ''
-  - {t: BT, h: '0'}
-  - {t: BT, h: '1'}
-  - {t: BT, h: '2'}
-  - BT CLR
   - F1
   - F2
   - F3
   - F4
   - F5
   - F6
-  - ''
-  - ''
-  - '`'
-  - ↑
-  - '['
-  - ']'
   - F7
   - F8
   - F9
   - F10
   - F11
   - F12
-  - ''
-  - ''
+  - CAPSLOCK
+  - '`'
+  - '['
+  - ↑
+  - ']'
+  - Home
+  - Home
+  - '['
+  - ↑
+  - ']'
+  - '`'
+  - CAPSLOCK
+  - {t: Function, type: held}
+  - Scroll
   - ←
   - ↓
   - →
-  - Home
-  - BRI UP
-  - BRI DN
-  - Ctl+↑
-  - Ctl+Alt+Gui+D
-  - Ctl+←
-  - Ctl+→
-  - ''
-  - {type: held}
-  - Scroll
-  - Gui+←
-  - Gui+→
   - End
+  - End
+  - ←
+  - ↓
+  - →
+  - Scroll
+  - Function
+  - {t: ▽, type: trans}
+  - ''
   - PREV
   - PP
   - NEXT
-  - MUTE
-  - VOL DN
-  - VOL UP
-  - Shift
-  - '&mkp LCLK'
-  - '&mkp RCLK'
   - ''
+  - ''
+  - PREV
+  - PP
+  - NEXT
+  - ''
+  - ''
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
   - '&studio_unlock'
-  - ''
-  - ''
+  - {t: ▽, type: trans}
+  - MUTE
   - DEL
   Scroll:
   - {t: ▽, type: trans}
@@ -139,19 +196,6 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
   - {type: held}
   - {type: held}
   - {t: ▽, type: trans}
@@ -164,8 +208,21 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - '&mkp LCLK'
-  - '&mkp RCLK'
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
